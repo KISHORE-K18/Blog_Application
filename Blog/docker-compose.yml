@@ -1,0 +1,20 @@
+services:
+  # Our MySQL database
+  db:
+    # The Docker image of MySQL -- we're using the latest.
+    image: mysql:latest
+
+    # The ports to expose to the host container
+    # 3306 is the default MySQL port
+    ports:
+      - "3308:3306"
+
+    # If we accidentally kill the running container, Docker Compose will restart it.
+    restart: always
+
+    # The MySQL Docker container uses environment variables to configure root password and database.
+    # ⚠️ Do not store plaintext passwords in source control. This is just for example purposes.
+    environment:
+      MYSQL_ROOT_PASSWORD: changemeinprod
+      MYSQL_DATABASE: taskdb
+      MYSQL_PASSWORD: Kishore@123
